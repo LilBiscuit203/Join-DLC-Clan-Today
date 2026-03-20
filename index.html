@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DLC Clan</title>
+
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      font-family: 'Arial', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* VIDEO BACKGROUND */
+    #bg-video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      opacity: 0.8; /* Slight dim for better contrast */
+    }
+
+    .container {
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    /* BIG TITLE */
+    .main-title {
+      font-size: 65px;
+      font-weight: bold;
+      margin-bottom: 20px;
+
+      background: linear-gradient(270deg, #00c6ff, #0072ff, #00c6ff);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: colorShift 6s ease infinite;
+    }
+
+    @keyframes colorShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.5;
+    }
+
+    /* RAINBOW BUTTON */
+    .rainbow-button {
+      margin-top: 30px;
+      padding: 16px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, purple);
+      background-size: 1200% 1200%;
+      animation: rainbow 6s ease infinite;
+      transition: all 0.3s ease;
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rainbow-button:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 20px rgba(0, 140, 255, 0.8),
+                  0 0 40px rgba(0, 140, 255, 0.6);
+    }
+
+    .rainbow-button:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 10px rgba(0, 140, 255, 0.9);
+    }
+
+    .rainbow-button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: rgba(255,255,255,0.3);
+      transform: skewX(-25deg);
+    }
+
+    .rainbow-button:hover::after {
+      animation: shine 0.8s;
+    }
+
+    @keyframes shine {
+      100% { left: 125%; }
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 40px;
+      font-size: 16px;
+      color: #00c6ff;
+      text-shadow: 0 0 8px #00c6ff, 0 0 15px #0072ff;
+      letter-spacing: 1px;
+      animation: glowFooter 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowFooter {
+      0% { text-shadow: 0 0 5px #00c6ff, 0 0 10px #0072ff; }
+      100% { text-shadow: 0 0 15px #00c6ff, 0 0 25px #0072ff; }
+    }
+
+    /* SIDE DECORATIONS */
+    .side-deco-left, .side-deco-right {
+      position: absolute;
+      top: 50%;
+      width: 150px;
+      height: 400px;
+      border: 2px solid rgba(0, 198, 255, 0.4);
+      border-radius: 20px;
+      transform: translateY(-50%);
+      z-index: 1;
+      animation: float 6s ease-in-out infinite alternate;
+    }
+
+    .side-deco-left { left: 20px; }
+    .side-deco-right { right: 20px; }
+
+    @keyframes float {
+      0% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-50%) translateX(10px); }
+      100% { transform: translateY(-50%) translateX(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- VIDEO BACKGROUND -->
+  <video id="bg-video" autoplay muted loop>
+    <source src="https://motionbgs.com/media/5007/blue-moonlight-lake.960x540.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- SIDE DECORATIONS -->
+  <div class="side-deco-left"></div>
+  <div class="side-deco-right"></div>
+
+  <div class="container">
+
+    <!-- BIG TITLE -->
+    <div class="main-title">DLC CLAN</div>
+
+    <!-- DESCRIPTION -->
+    <h1>
+      Looking for a clan in rivals?<br>
+      Join DLC clan today!<br>
+      70 members + lvl 200 and more!
+    </h1>
+
+    <!-- JOIN DISCORD BUTTON -->
+    <a href="https://discord.gg/DzVMVujp" target="_blank">
+      <button class="rainbow-button">
+        Join Discord Server
+      </button>
+    </a>
+
+    <!-- FOOTER -->
+    <div class="footer">Made by LilBiscuit</div>
+
+  </div>
+
+</body>
+</html>
